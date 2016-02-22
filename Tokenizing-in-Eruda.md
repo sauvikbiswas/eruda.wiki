@@ -1,8 +1,12 @@
+# Substitution vector
 Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a substitution vector. A string passes through every element of the vector and breaks itself up into many fragments. An element of substitution vector may even join broken fragments together.
 
 These fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
 
-A simple period, '.', is usually the end of a sentence and hence must be a separate spaced entity. One way to achieve this is to use the following subsitution as the first (or one of the very first operation).
+## Limitations of using space as a delimiter
+Sometimes space doesn't represent a delimiter. One example could be the names of places that begin with the word 'San' -- like San Francisco or San Jose. One way to address such a case is to do the following substitution, `San Francisco -> San_Francisco`. This method holds good in most cases as underscore is not a usual character in the English language and entities with prior underscore remains as is.
+
+A simple period, '.', is usually the end of a sentence and hence must be a separate spaced entity. One way to achieve this is to use the following substitution as the first (or one of the very first operation).
 ```
 # '.' conditioning. Skips numbers (float representations)
 \.([^0-9])
