@@ -1,5 +1,7 @@
 # Substitution vector
-Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a substitution vector. A string passes through every element of the vector and breaks itself up into many fragments. An element of substitution vector may even join broken fragments together.
+Tokenization in Eruda is the conversion of a string into a list of strings. Each fragment is the smallest useful entity and has a specific meaning, be it lexical or symbolic. 
+
+Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a substitution vector. An object passes through every element of the vector and breaks itself up into many fragments. An element of substitution vector may even join broken fragments together.
 
 These fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
 
