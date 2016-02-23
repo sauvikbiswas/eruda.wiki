@@ -101,18 +101,32 @@ Here we assume that there are two files called `functions.py` and `numerics.py` 
 
 The second step is to add the sequence of operating functions using the `add_function()` method. This is fairly simple.
 ```
-tokobj.add_function(`fnvectfile`)
+tokobj.add_function(fnvectfile)
 ```
 
 This operation appends the function operations to the already existing substitution vector.
 
 ## Creating a mixed sequence of RegEx, abbreviation and function vector
 
-TBD
+It is possible to order the elements in substitution vectors by calling the corresponding functions in desired sequence. The following sequence of operations will add functions from `fnvect
+```
+tokobj.add_function(fnvectfile1)
+tokobj.add_abbrev(abbrevfile1)
+tokobj.add_function(fnvectfile2)
+```
+
 
 # Using substitution vectors post-split
 There are two levels of substitution vectors available to the end user. The default substitution vector (the Pre- vector) operates on strings and returns strings. It is possible to alter strings after the split has already taken place. The Post- level substitution vector operates on each element of a list of strings and returns a list of strings. 
 
+It is possible to add a RegEx substitution, abbreviation definition or function to the Post- level substitution vector by adding the optional parameter `op_seq='post'`
+```
+tokobj.add_subvect(regexfile, op_seq='post')
+tokobj.add_abbrev(abbrevfile, op_seq='post')
+tokobj.add_function(fnvectfile, op_seq='post')
+```
+
+Just like the default Pre- level substitution vectors, the sequence of Post- level substitution vectors can be constructed by calling any of these definitions in order of preference.
 
 # Usage of space as an implicit delimiter
 Eruda treats space as an implicit delimiter. The fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
