@@ -108,13 +108,14 @@ This operation appends the function operations to the already existing substitut
 
 ## Creating a mixed sequence of RegEx, abbreviation and function vector
 
-It is possible to order the elements in substitution vectors by calling the corresponding functions in desired sequence. The following sequence of operations will add functions from `fnvect
+It is possible to order the elements in substitution vectors by calling the corresponding functions in desired sequence. The following sequence of operations will add functions from `fnvectfile1` followed by abbreviation corrections from `abbrevfile1` and then finally more functions from `fnvectfile2`.
 ```
 tokobj.add_function(fnvectfile1)
 tokobj.add_abbrev(abbrevfile1)
 tokobj.add_function(fnvectfile2)
 ```
 
+It must be noted that in its current state, it is impossible for the parser to read a mixed chunk of operations (a mix of RegEx, abbreviations and functions) from a single file. This maybe a possible area of improvement.
 
 # Using substitution vectors post-split
 There are two levels of substitution vectors available to the end user. The default substitution vector (the Pre- vector) operates on strings and returns strings. It is possible to alter strings after the split has already taken place. The Post- level substitution vector operates on each element of a list of strings and returns a list of strings. 
