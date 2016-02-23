@@ -1,7 +1,54 @@
 # Substitution vector
 Tokenization in Eruda is the conversion of a string into a list of strings. Each fragment is the smallest useful entity and has a specific meaning, be it lexical or symbolic. What the fragments would be or how thry would be useful to the end user is left to the user's discretion.
 
-Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a substitution vector. An object passes through every element of the vector and breaks itself up into many fragments. An element of substitution vector may even join broken fragments together.
+Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a **substitution vector**. A string passes through every element of the vector and alters itself. 
+
+Formally, if the substitution vector is defined as
+`V = (f1, f2,... fn)`
+and the initial state of string as S0, then the kth function, fk, would alter the string as
+`Sk = fk(Sk-1)`
+or, 
+`Sn = fn(fn-1(fn-2...(f1(S0))...)) = V(S0)`
+
+## Ways to write a substitution vector
+Eruda's tokenizer allows the user to write three types of substitution vectors. The first is a standard RegEx substitution, the second is an abbreviation specific contraction and the third is a vector composed of custom functions.
+
+First, one must initialise the tokenizer -
+```
+from parser import tokenizer
+tokobj = tokenizer()
+```
+
+### RegEx substitutions `add_subvect()`
+This function reads a file which has a sequence of finds and replaces written in it. The file may have comment lines marked with a `#`. These lines are ignored. Here is a sample file.
+```
+# '.' conditioning. Skips numbers (float representations)
+\.([^0-9])
+ . \1
+# End of sentence conditioning for non '.'.
+([^ ])(\?|!|,) *([A-Za-z0-9]|$)
+\1 \2 \3
+# - conditioning
+([A-za-z.])- *
+\1 - 
+# End of string conditioning
+([.!?])$
+ \1
+# End of string conditioning if no punctuation is present
+([^.!?])$
+\1 .
+# San Francisco is one word. So are most 'San's
+San 
+San_
+# n't transform
+([a-z])(n't)
+\1 \2
+```
+
+Initialise a tokenizer
+```
+
+This file can be read
 
 ## Pre- and Post- Substitution vectors
 There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
