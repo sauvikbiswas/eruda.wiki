@@ -77,7 +77,7 @@ This file can be read into the parser by using the `add_abbrev()` method
 tokobj.add_abbrev(abbrevfile)
 ```
 
-### Function based substitutions
+### Function based substitutions `add_function_repo()`, `add_function()`
 There maybe instances that alterations to the string has to be made using some logic that is difficult to express through a series of standard RegEx substitutions. It may be far easier to write a simple function that does this job.
 
 The user can write any number of custom functions in a file, say `functions.py`, of this format `string <- function(string)`. Let us assume that there is a function that reads all names of books and converts all spaces between the words to underscores. The details of this implementation maybe left to the user but let us assume that the function is called `format_book_names`.
