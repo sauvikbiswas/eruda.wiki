@@ -77,6 +77,8 @@ This file can be read into the parser by using the `add_abbrev()` method
 tokobj.add_abbrev(abbrevfile)
 ```
 
+Since abbreviations are specific in nature, they are treated as a special class of substitution.
+
 ### Function based substitutions `add_function_repo()`, `add_function()`
 There maybe instances that alterations to the string has to be made using some logic that is difficult to express through a series of standard RegEx substitutions. It may be far easier to write a simple function that does this job.
 
@@ -104,24 +106,28 @@ tokobj.add_function(`fnvectfile`)
 
 This operation appends the function operations to the already existing substitution vector.
 
-### Creating a mixed sequence of RegEx, abbreviation and function vector
+## Creating a mixed sequence of RegEx, abbreviation and function vector
 
 TBD
 
-## Pre- and Post- Substitution vectors
-There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
+# Using substitution vectors post-split
+There are two levels of substitution vectors available to the end user. The default substitution vector (the Pre- vector) operates on strings and returns strings. It is possible to alter strings after the split has already taken place. The Post- level substitution vector operates on each element of a list of strings and returns a list of strings. 
 
-These fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
 
-### Limitations of using space as a delimiter
-Sometimes space doesn't represent a delimiter. One example could be the names of places that begin with the word 'San' -- like San Francisco or San Jose. One way to address such a case is to do the following substitution, `San Francisco -> San_Francisco`. This method holds good in most cases as underscore is not a usual character in the English language and entities with prior underscore remains as is.
+# Limitations of using space as a delimiter
+Eruda treats space as an implicit delimiter. The fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
 
-A simple period, '.', is usually the end of a sentence and hence must be a separate spaced entity. One way to achieve this is to use the following substitution as the first (or one of the very first operation).
+Sometimes space doesn't represent a delimiter. One example could be the names of places that begin with the word 'San' - like San Francisco or San Jose. One way to address such a case is to do the following substitution, `San Francisco -> San_Francisco`.
 ```
-# '.' conditioning. Skips numbers (float representations)
-\.([^0-9])
- . \1
+# San Francisco is one word. So are most 'San's
+San 
+San_
 ```
-Although it takes care of any float representation of numbers (or place separator if the number is represented in European style), it fails to address the case of abbreviations. Since abbreviations are specific in nature, they are treated as a special class of substitution.
+This method holds good in most cases as underscore is not a usual character in the English language and entities with prior underscore remains as is. It is also possible to define a reverse behaviour and operate on post split.
+```
+# Reversing the San Francisco damage
+San_
+San 
+```
 
-The `add_abbrev()` function reads a file and generates a sequence of substitution vectors. This assumes that a word like `Mr. Jones` has become `Mr . Jones` due to the aforementioned substitution. The substitution vectors generated would reverse that process. It also takes care of file extension. Thus, `filename.py`, which had become `filename . py` would see a reversal if the phrase `.py` is included in the abbreviation file.  
+This works perfectly as Post- level substitution vectors do not create or delete fragments.
