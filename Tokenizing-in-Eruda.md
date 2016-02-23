@@ -1,5 +1,5 @@
 # Substitution vector
-Tokenization in Eruda is the conversion of a string into a list of strings. Each fragment is the smallest useful entity and has a specific meaning, be it lexical or symbolic. What the fragments would be or how thry would be useful to the end user is left to the user's discretion.
+Tokenization in Eruda is the conversion of a string into a list of strings. Each fragment is the smallest useful entity and has a specific meaning, be it lexical or symbolic. What the fragments would be or how they would be useful to the end user is left to the user's discretion.
 
 Eruda uses a one-way sequence of alterations to tokenize a string. This sequence is collectively known as a **substitution vector**. A string passes through every element of the vector and alters itself. 
 
@@ -80,7 +80,33 @@ tokobj.add_abbrev(abbrevfile)
 ### Function based substitutions
 There maybe instances that alterations to the string has to be made using some logic that is difficult to express through a series of standard RegEx substitutions. It may be far easier to write a simple function that does this job.
 
-The user can write any number of custom functions in a file, say `functions.py`, of this format `string <- function(string)`
+The user can write any number of custom functions in a file, say `functions.py`, of this format `string <- function(string)`. Let us assume that there is a function that reads all names of books and converts all spaces between the words to underscores. The details of this implementation maybe left to the user but let us assume that the function is called `format_book_names`.
+
+The creation of a function based substitution vector involves two steps. The first is to read all the available functions into the program. In our case, it would be reading all functions in `functions.py`. This is done by invoking the method `add_function_repo()`.
+```
+tokobj.add_function_repo(`function.py`)
+```
+
+Adding of the function(s) to the tokenizer object is not enough. We really do not know where to use them or in what sequence to use them. To do so, a sequence of functions must be created and stored in a file. The same function can be called multiple times in the sequence if that is the intended operation the user is looking for. The file might look like this.
+```
+functions.format_book_names
+functions.format_author_names
+numerics.format_phone_numbers
+numerics.format_zip_codes
+```
+
+Here we assume that there are two files called `functions.py` and `numerics.py` containing the corresponding functions and that these have already been scanned and added to the tokenizer object's function repository using `add_function_repo()`.
+
+The second step is to add the sequence of operating functions using the `add_function()` method. This is fairly simple.
+```
+tokobj.add_function(`fnvectfile`)
+```
+
+This operation appends the function operations to the already existing substitution vector.
+
+### Creating a mixed sequence of RegEx, abbreviation and function vector
+
+TBD
 
 ## Pre- and Post- Substitution vectors
 There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
