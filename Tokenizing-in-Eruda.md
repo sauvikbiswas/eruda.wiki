@@ -45,12 +45,38 @@ San_
 \1 \2
 ```
 
-This file can be read into the parser by using the `addvector()` method
+This file can be read into the parser by using the `add_subvect()` method
 ```
-tokobj.addvector(regexfile)
+tokobj.add_subvect(regexfile)
 ```
 
-The sequence or RegEx substitutions is preserved as the composition of functions is not commutative
+The sequence or RegEx substitutions is preserved as the composition of functions is not commutative.
+
+### Abbreviation substitutions `add_abbrev()`
+The user can supply a list of abbreviations mentioned in a file. The tokenizer reconstructs a series of RegEx based operations that can reverse the damage done by a false spread like this
+```
+# '.' conditioning. Skips numbers (float representations)
+\.([^0-9])
+ . \1
+```
+
+So, a string like, `filename.java`, would have become `filename . java` or a string like `Mr. Jones` would have become `Mr . Jones`. By defining abbreviations, it is possible to fix such a false spread.
+
+Here is an example of what the abbreviation file can contain
+```
+Mr.
+Mrs.
+.java
+.ch
+I.O.U.
+St.
+```
+
+This file can be read into the parser by using the `add_abbrev()` method
+```
+tokobj.add_abbrev(abbrevfile)
+```
+
 
 ## Pre- and Post- Substitution vectors
 There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
