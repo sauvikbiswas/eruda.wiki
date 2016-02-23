@@ -114,9 +114,10 @@ TBD
 There are two levels of substitution vectors available to the end user. The default substitution vector (the Pre- vector) operates on strings and returns strings. It is possible to alter strings after the split has already taken place. The Post- level substitution vector operates on each element of a list of strings and returns a list of strings. 
 
 
-# Limitations of using space as a delimiter
+# Usage of space as an implicit delimiter
 Eruda treats space as an implicit delimiter. The fragments are separated by one or more blank spaces. This is by design. The idea is to pass the final string into a `string.split(' ')` and obtain a sequence of meaningful words. At this point, i.e. post splitting, no semantic, lexical or sentimental meaning is associated with any word. However, the formatted string would be good enough to be passed to some parser.
 
+### Example: San Francisco is one single entity
 Sometimes space doesn't represent a delimiter. One example could be the names of places that begin with the word 'San' - like San Francisco or San Jose. One way to address such a case is to do the following substitution, `San Francisco -> San_Francisco`.
 ```
 # San Francisco is one word. So are most 'San's
