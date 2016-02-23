@@ -45,10 +45,10 @@ San_
 \1 \2
 ```
 
-Initialise a tokenizer
+This file can be read into the parser by using the `addvector()` method
 ```
-
-This file can be read
+tokobj.addvector(regexpfile)
+```
 
 ## Pre- and Post- Substitution vectors
 There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
