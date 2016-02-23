@@ -77,6 +77,10 @@ This file can be read into the parser by using the `add_abbrev()` method
 tokobj.add_abbrev(abbrevfile)
 ```
 
+### Function based substitutions
+There maybe instances that alterations to the string has to be made using some logic that is difficult to express through a series of standard RegEx substitutions. It may be far easier to write a simple function that does this job.
+
+The user can write any number of custom functions in a file, say `functions.py`, of this format `string <- function(string)`
 
 ## Pre- and Post- Substitution vectors
 There are two levels of substitution vectors available to the end user. The Pre- operates on strings and returns strings. The Post- operates on a list of strings and returns a list of strings. 
