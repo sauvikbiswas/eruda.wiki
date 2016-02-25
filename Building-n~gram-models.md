@@ -60,6 +60,11 @@ The vocabulary size is also kept track of and can be accessed from `ngobj.size`.
 
 ## Probabilities and MLEs
 The maximum likelihood estimate (MLE) of a word ![x_i](http://mathurl.com/2az2c7m.png) given a sequence of word of size n, ![(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})](http://mathurl.com/zo4lqh7.png) is given by -
-![P(x_i|x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1}) = \frac{P(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1},x_i)}{P(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})}](http://mathurl.com/jcshx8y.png)
+
+![P(x_i|x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1}) = \frac{count(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1},x_i)}{count(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})}](http://mathurl.com/hpcbe8u.png)
 
 This is stored in the variable `ngobj.probability`. For unigram probabilities, the value is computed as -
+
+![P(x_i) = \frac{count(x_i)}{\Sigma count(x_i)}](http://mathurl.com/hfa3o79.png)
+
+One can build various models based on these probabilities. Also, it must be noted that the values stored here aren't actual probabilities but log10 probabilities. Since values are often small and most of the times probabilities are multiplied or divided, storing them in log makes more sense.
