@@ -50,7 +50,7 @@ And after conditioning the list might become this list of list of strings -
  ['<s>', 'See', 'how', 'he', 'uses', 'a', 'spanner', 'to', 'tighten', 'that', 'nut', '</s>']]
 ```
 
-Note: An improvement to this architecture could be to decouple the conditioning mechanism from the ngram class itself. This will enable the user to write his own conditioning mechanisms.
+_Note:_ An improvement to this architecture could be to decouple the conditioning mechanism from the ngram class itself. This will enable the user to write his own conditioning mechanisms.
 
 # Histogram, or keeping count of n-Grams
 As soon as the `update()` method is called, a histogram of all possible n-Gram is generated. This can be accessed from `ngobj.histogram`. This is a dictionary in which the `key -> value` pair is of the following form: `(<tuple of ngram>, <count>)`.
