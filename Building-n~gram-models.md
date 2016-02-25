@@ -30,6 +30,7 @@ Here, the order is set to three. This means that the program will generate unigr
 
 ## Conditioning of text
 The text is tokenized based on `ngobj.tokenizer` and is conditioned. The conditioning involves the following operations
+
 1. Removing empty tokens (`''`) from the list of strings.
 2. Splitting of sentences to convert the data into list of list of strings.
 3. Bookmarking each sentence with `<s>` and `</s>`.
