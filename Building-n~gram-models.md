@@ -68,3 +68,7 @@ This is stored in the variable `ngobj.probability`. For unigram probabilities, t
 ![P(x_i) = \frac{count(x_i)}{\Sigma count(x_i)}](http://mathurl.com/hfa3o79.png)
 
 One can build various models based on these probabilities. Also, it must be noted that the values stored here aren't actual probabilities but log10 probabilities. Since values are often small and most of the times probabilities are multiplied or divided, storing them in log makes more sense.
+
+The variable `ngobj.frequency` stores the frequency of frequencies of various n-grams and may be of interest if someone wants to use a truncated model.
+
+It must be noted that everytime a new corpora is fed into the `ngram` class using the `update` method, the probabilities and frequency of frequencies are recomputed.
