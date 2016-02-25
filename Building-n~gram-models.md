@@ -1,3 +1,4 @@
+# The `ngram` class
 The corpus module can be used to create an n-gram from a text. The class can be initialised by issuing the following -
 ```
 from corpus import ngram
@@ -20,12 +21,34 @@ The tokenizer object configured using the aforementioned method is stored in `ng
 
 _See:_ [[Tokenizing in Eruda]]
 
-# Histogram and Probability
+# n-Gram generation
 The n-gram object is now ready to accept texts. Typically, the `update()` method is called to digest the corpus. It is also possible to mention the 'n' of the n-grams to be generated.
 ```
 ngobj.update('test/pg108.txt', order=3)
 ```
-Here, the order is set to three. This means that the program will generate unigrams, bigrams and trigrams from the supplied text.
+Here, the order is set to three. This means that the program will generate unigrams, bigrams and trigrams from the supplied text. If this argument is not specified, the order is taken to be 2.
 
+## Conditioning of text
+The text is tokenized based on `ngobj.tokenizer` and is conditioned. The conditioning involves the following operations
+1. Removing empty tokens (`''`) from the list of strings.
+2. Splitting of sentences to convert the data into list of list of strings.
+3. Bookmarking each sentence with `<s>` and `</s>`.
+
+As an example, we can take the following sentence -
+```
+Why, he's mending it with his own hands! See how he uses a spanner to tighten that nut!
+```
+After tokenizing, the sentence might become this list of strings -
+```
+['Why', ',', 'he', 'is', 'mending', 'it', 'with', 'his', 'own', 'hands', '!', 'See', 'how', 'he', 'uses', 'a', 'spanner',
+ 'to', 'tighten', 'that', 'nut', '!']
+```
+And after conditioning the list might become this list of list of strings -
+```
+[['<s>', 'Why', ',', 'he', 'is', 'mending', 'it', 'with', 'his', 'own', 'hands', '</s>'],
+ ['<s>', 'See', 'how', 'he', 'uses', 'a', 'spanner', 'to', 'tighten', 'that', 'nut', '</s>']]
+```
+
+Histogram and Probability
  n-Gram 
 ![P(x_i|x_{i-1})](http://mathurl.com/htvnjp5.png)
