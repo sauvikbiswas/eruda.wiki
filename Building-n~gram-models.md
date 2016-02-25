@@ -52,14 +52,14 @@ And after conditioning the list might become this list of list of strings -
 
 Note: An improvement to this architecture could be to decouple the conditioning mechanism from the ngram class itself. This will enable the user to write his own conditioning mechanisms.
 
-## Histogram, or keeping count of n-Grams
+# Histogram, or keeping count of n-Grams
 As soon as the `update()` method is called, a histogram of all possible n-Gram is generated. This can be accessed from `ngobj.histogram`. This is a dictionary in which the `key -> value` pair is of the following form: `(<tuple of ngram>, <count>)`.
 
 It may be noted that if another corpora is appended to the `ngobj` by calling the `update()` method again, the `ngobj.histogram` will be appended.
 
 The vocabulary size is also kept track of and can be accessed from `ngobj.size`.
 
-## Probabilities and MLEs
+# Probabilities and MLEs
 The maximum likelihood estimate (MLE) of a word ![x_i](http://mathurl.com/2az2c7m.png) given a sequence of word of size n, ![(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})](http://mathurl.com/zo4lqh7.png) is given by -
 
 ![P(x_i|x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1}) = \frac{count(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1},x_i)}{count(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})}](http://mathurl.com/hpcbe8u.png)
