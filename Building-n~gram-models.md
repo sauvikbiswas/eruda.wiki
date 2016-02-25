@@ -58,5 +58,8 @@ It may be noted that if another corpora is appended to the `ngobj` by calling th
 
 The vocabulary size is also kept track of and can be accessed from `ngobj.size`.
 
-# Probabilities and MLEs
-![P(x_i|x_{i-1})](http://mathurl.com/htvnjp5.png)
+## Probabilities and MLEs
+The maximum likelihood estimate (MLE) of a word ![x_i](http://mathurl.com/2az2c7m.png) given a sequence of word of size n, ![(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})](http://mathurl.com/zo4lqh7.png) is given by -
+![P(x_i|x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1}) = \frac{P(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1},x_i)}{P(x_{i-n+1}, ..., x_{i-3}, x_{i-2}, x_{i-1})}](http://mathurl.com/jcshx8y.png)
+
+This is stored in the variable `ngobj.probability`. For unigram probabilities, the value is computed as -
