@@ -19,7 +19,7 @@ from parser import tokenizer
 tokobj = tokenizer()
 ```
 
-### RegEx substitutions `add_subvect()`
+### RegEx substitutions `add_regex()`
 This function reads a file which has a sequence of finds and replaces written in it. The file may have comment lines marked with a `#`. These lines are ignored. Here is a sample file.
 ```
 # '.' conditioning. Skips numbers (float representations)
@@ -45,9 +45,9 @@ San_
 \1 \2
 ```
 
-This file can be read into the parser by using the `add_subvect()` method
+This file can be read into the parser by using the `add_regex()` method
 ```
-tokobj.add_subvect(regexfile)
+tokobj.add_regex(regexfile)
 ```
 
 The sequence or RegEx substitutions is preserved as the composition of functions is not commutative.
