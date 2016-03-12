@@ -3,4 +3,10 @@ We can use any of the standard tagsets followed by the NLP community. However, m
 
 It makes some sort of logical sense to construct a tag that is based on certain properties of the word (and the part of speech we have assigned to it).
 
-## 
+## Classification and Base Nomenclature
+At this point, we will not restrict the length of the tag itself to 3 or 4 bytes as done by the other tagsets. Instead, we will go ahead and set some rules. 
+1. The first letter, ![T_1](http://mathurl.com/4dgoee7.png), of the tag will always point to the type.
+2. The rest of the letters, called attributes, can be in any order. For a given tag subset of a particular part of speech, a single attribute can be chosen from a set of predefined attributes.
+![T_k = X_i; X_i \in \{x_{1i},x_{2i},...,x_{mi}\}](http://mathurl.com/zo3tj6a.png)
+3. The attributes should all be mutually exclusive, across all attribute sets.
+![X_i \cap X_j = \{\}; i \neq j](http://mathurl.com/gsvh3ht.png)
