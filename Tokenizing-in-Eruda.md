@@ -86,8 +86,17 @@ The user can write any number of custom functions in a file, say `functions.py`,
 
 The creation of a function based substitution vector involves two steps. The first is to read all the available functions into the program. In our case, it would be reading all functions in `functions.py`. This is done by invoking the method `add_function_repo()`.
 ```
-tokobj.add_function_repo(`function.py`)
+tokobj.add_function_repo('function.py')
 ```
+
+There are two requirements to any function in function file. Firstly, the function should be a level 1 function in the Python file (i.e., the def statement must have an indentation of 0). Secondly, the function must accept one and only one argument. Any function that doesn't meet these criteria are automatically not added to the repository.
+
+There is another inherent check that can be performed - if the function is of the form `string <- function(string)`. This can be called by setting the optional argument `test` to `True`.
+```
+tokobj.add_function_repo('function.py', test=True)
+```
+
+Testing could be a costly affair. Also, a function may be broken. In such a case, the tokenizer will stop and propagate the exception thrown by the function.
 
 Adding of the function(s) to the tokenizer object is not enough. We really do not know where to use them or in what sequence to use them. To do so, a sequence of functions must be created and stored in a file. The same function can be called multiple times in the sequence if that is the intended operation the user is looking for. The file might look like this.
 ```
