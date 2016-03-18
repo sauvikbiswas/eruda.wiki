@@ -35,7 +35,7 @@ lexicon = [('N', 'people'),
 
 # Modifying the Grammar to obtain Chomsky Normal Form
 
-
+## [DEL](https://en.wikipedia.org/wiki/Chomsky_normal_form#DEL:_Eliminate_.CE.B5-rules): Eliminating ɛ-rules
 The first objective is to remove the empty 
 
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
