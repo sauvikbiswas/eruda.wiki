@@ -159,5 +159,27 @@ converts the grammar rules to the following
  ('NP', ('P', 'NP'))]
 ```
 
+## Trimming the lexicon with `CNF_remove_redundant`
+After all these operations, the lexicon might have some maps that don't need to be kept. In the above example, all the lexicon entries that map `N` are useless since the rules do not have an `N` symbol in their definition.
+```
+psgobj.CNF_remove_redundant()
+```
+will trim the lexicon to this neat little set.
+```
+[('NP', 'people'),
+ ('NP', 'fish'),
+ ('NP', 'tanks'),
+ ('NP', 'rods'),
+ ('V', 'people'),
+ ('VP', 'people'),
+ ('V', 'fish'),
+ ('VP', 'fish'),
+ ('V', 'tanks'),
+ ('VP', 'tanks'),
+ ('P', 'with'),
+ ('NP', 'with'),
+ ('PP', 'with')]
+```
+
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
 **Acknowledgement:** A lot of data (especially all the examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
