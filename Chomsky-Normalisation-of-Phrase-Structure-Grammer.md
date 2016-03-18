@@ -35,6 +35,8 @@ lexicon = [('N', 'people'),
 
 # Modifying the Grammar to obtain Chomsky Normal Form
 
+Chomsky Normal Form (CNF) does a binirization of the grammar. These are the steps taken to do so.
+
 ## [DEL](https://en.wikipedia.org/wiki/Chomsky_normal_form#DEL:_Eliminate_.CE.B5-rules): Eliminating ɛ-rules
 The first objective is to remove the empty 
 
