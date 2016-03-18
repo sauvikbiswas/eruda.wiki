@@ -85,7 +85,31 @@ Using this on the set above will give rise to the following grammar.
  ('PP', ('P',))]
 ```
 
+## [UNIT](https://en.wikipedia.org/wiki/Chomsky_normal_form#UNIT:_Eliminate_unit_rules): Eliminate unit rules with `CNF_unary_expansion`
+At the end of last operation, the grammar rules ended up with a lot of unary rules. For example, `('S', ('VP',))` and `('VP', ('V',))`. Let us take the rule `('S', ('VP',))` and see how it will affect the grammar rules as a whole.
 
+Notice that there are four entries that define the symbol `VP`. Since `('S', ('VP',))`, We can wright duplicate statement for an entry like `('VP', ('V', 'NP'))` which gives rise to an additional rule, `('S', ('V', 'NP'))` that can sit right below `('VP', ('V', 'NP'))`.
+
+Such a substitution may lead to more unary rules and thus the removal must be done recursively.
+
+The way to do so is to invoke the method `CNF_unary_expansion()`.
+```
+psgobj.CNF_unary_expansion()
+```
+Using this on the set above will give rise to the following grammar.
+```
+[('S', ('NP', 'VP')),
+ ('VP', ('V', 'NP')),
+ ('S', ('V', 'NP')),
+ ('VP', ('V', 'NP', 'PP')),
+ ('S', ('V', 'NP', 'PP')),
+ ('VP', ('V', 'PP')),
+ ('S', ('V', 'PP')),
+ ('NP', ('NP', 'NP')),
+ ('NP', ('NP', 'PP')),
+ ('PP', ('P', 'NP')),
+ ('NP', ('P', 'NP'))]
+```
 
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
-**Acknowledgement:** A lot of data (especially examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
+**Acknowledgement:** A lot of data (especially all the examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
