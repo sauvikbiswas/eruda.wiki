@@ -60,7 +60,7 @@ psgobj_c = psgobj_a + psgobj_b
 
 Chomsky Normal Form (CNF) does a binirization of the grammar. These are the steps taken to do so.
 
-## [DEL](https://en.wikipedia.org/wiki/Chomsky_normal_form#DEL:_Eliminate_.CE.B5-rules): Eliminating ɛ-rules
+## [DEL](https://en.wikipedia.org/wiki/Chomsky_normal_form#DEL:_Eliminate_.CE.B5-rules): Eliminating ɛ-rules with `CNF_epsilon_removal`
 The first objective is to remove the empty rules. One of the rules we encounter is `('NP', ())`. This can be eliminated. Instead, all rules having `NP` in their definition can give rise to additional rules will `NP` dropped.
 
 In the above example, we had a rule `('S', ('NP', 'VP'))`. This will generate a new rule `('S', ('VP',))` and will sit right below the previous rule.
@@ -84,6 +84,8 @@ Using this on the set above will give rise to the following grammar.
  ('PP', ('P', 'NP')),
  ('PP', ('P',))]
 ```
+
+
 
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
 **Acknowledgement:** A lot of data (especially examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
