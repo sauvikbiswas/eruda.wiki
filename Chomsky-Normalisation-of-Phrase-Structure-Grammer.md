@@ -135,5 +135,29 @@ Notice that certain expansions like `('VP', ('V',))` would have given rise to `(
  ('PP', 'with')]
 ```
 
+## [BIN](https://en.wikipedia.org/wiki/Chomsky_normal_form#BIN:_Eliminate_right-hand_sides_with_more_than_2_nonterminals): Eliminate rules with more than two non-terminals with `CNF_remove_higher_order`
+
+Rules like `('VP', ('V', 'NP', 'PP'))` can be easily written as two binary definitions. This is equivalent to  `('VP', ('V', '@VP_V'))` and  `('@VP_V', ('NP', 'PP'))`. Thus, any n-ary definition can be rewritten as n-1 binary definitions.
+
+```
+pgsobj.CNF_remove_higher_order()
+```
+converts the grammar rules to the following 
+```
+[('S', ('NP', 'VP')),
+ ('VP', ('V', 'NP')),
+ ('S', ('V', 'NP')),
+ ('VP', ('V', '@VP_V')),
+ ('@VP_V', ('NP', 'PP')),
+ ('S', ('V', '@S_V')),
+ ('@S_V', ('NP', 'PP')),
+ ('VP', ('V', 'PP')),
+ ('S', ('V', 'PP')),
+ ('NP', ('NP', 'NP')),
+ ('NP', ('NP', 'PP')),
+ ('PP', ('P', 'NP')),
+ ('NP', ('P', 'NP'))]
+```
+
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
 **Acknowledgement:** A lot of data (especially all the examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
