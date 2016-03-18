@@ -32,6 +32,29 @@ lexicon = [('N', 'people'),
            ('V', 'tanks'),
            ('P', 'with')]
 ```
+## The `PSG` class
+
+The `PSG` class is used to represent a data structure that contains grammar and lexicon. The simplest way to initialise the class is by calling it without any arguments.
+```
+from parser import PSG
+psgobj = PSG()
+```
+
+This creates a new PSG object with empty grammar rules and empty lexicon set. A new set of grammar and lexicon data can be appended by calling the following functions.
+```
+psgobj.add_grammar(grammar)
+psgobj.add_lexicon(lexicon)
+```
+
+It is also possible to initialise the class with these sets upfront.
+```
+psgobj = PSG(grammar, lexicon)
+```
+
+Both the grammar and lexicon data can be accessed by calling the `psgobj.grammar` and `psgobj.lexicon` attributes. While direct modification is easy, it is possible to combine two PSG objects and create a new object by doing this:
+```
+psgobj_c = psgobj_a + psgobj_b
+```
 
 # Modifying the Grammar to obtain Chomsky Normal Form
 
