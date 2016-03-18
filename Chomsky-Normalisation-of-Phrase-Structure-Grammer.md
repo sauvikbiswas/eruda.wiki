@@ -18,7 +18,7 @@ grammar = [('S', ('NP', 'VP')),
 
 One thing to note here would be the rule `NP -> ɛ`, which says that NP may have nothing in it. This is represented as `('NP', ())`. In real life usage, such rules can become handy when we parse the sentence `Go there!`, where the noun phrase, NP, is empty and intrinsically refers to the person to whom the sentence is being spoken to.
 
-# Constructing the lexicon set
+## Constructing the lexicon set
 
 
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).
