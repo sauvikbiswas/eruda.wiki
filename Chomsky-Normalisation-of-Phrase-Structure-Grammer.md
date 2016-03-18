@@ -111,5 +111,29 @@ Using this on the set above will give rise to the following grammar.
  ('NP', ('P', 'NP'))]
 ```
 
+Notice that certain expansions like `('VP', ('V',))` would have given rise to `('S', ('V',))`. Since `V` is not featured in any of the definitions of our grammar set, the program automatically checks if the lexicon has maps for `V`. We can see that entries like `('V', 'fish')` exists. Thus the program adds another entry `('S', 'fish')` to the lexicon. The new lexicon now looks like this
+```
+[('N', 'people'),
+ ('NP', 'people'),
+ ('N', 'fish'),
+ ('NP', 'fish'),
+ ('N', 'tanks'),
+ ('NP', 'tanks'),
+ ('N', 'rods'),
+ ('NP', 'rods'),
+ ('V', 'people'),
+ ('S', 'people'),
+ ('VP', 'people'),
+ ('V', 'fish'),
+ ('S', 'fish'),
+ ('VP', 'fish'),
+ ('V', 'tanks'),
+ ('S', 'tanks'),
+ ('VP', 'tanks'),
+ ('P', 'with'),
+ ('NP', 'with'),
+ ('PP', 'with')]
+```
+
 For more details, read the [wikipedia article](https://en.wikipedia.org/wiki/Chomsky_normal_form).  
 **Acknowledgement:** A lot of data (especially all the examples) in this page have been lifted from Chis Manning's [lecture](https://youtu.be/X22NQirAU_Y?list=PL6397E4B26D00A269) on Grammar transformation.
