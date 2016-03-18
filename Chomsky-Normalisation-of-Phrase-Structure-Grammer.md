@@ -92,7 +92,7 @@ Notice that there are four entries that define the symbol `VP`. Since `('S', ('V
 
 Such a substitution may lead to more unary rules and thus the removal must be done recursively.
 
-The way to do so is to invoke the method `CNF_unary_expansion()`.
+The way to do so is to invoke the method `CNF_unary_expansion`.
 ```
 psgobj.CNF_unary_expansion()
 ```
